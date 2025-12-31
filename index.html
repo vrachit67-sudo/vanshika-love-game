@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<title>Until I Find You, Vanshika ❤️</title>
+
+<style>
+:root{
+  --pink:#ff7abf;
+  --rose:#ff9ecf;
+  --ink:#070a14;
+  --night:#0b0f1a;
+  --card:#141a33;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#1a2250 0%,var(--ink) 45%,#04060d 100%);color:#fff;font-family:-apple-system,system-ui,Segoe UI,Roboto,Arial}
+canvas{position:fixed;inset:0;z-index:0}
+.wrap{position:relative;z-index:1;max-width:820px;margin:auto}
+.screen{display:none;min-height:100vh;padding:28px 16px}
+.active{display:block}
+h1{color:var(--rose);letter-spacing:.3px}
+p{line-height:1.8;font-size:17px;color:#eef}
+.card{
+  background:linear-gradient(180deg,#1a2040,var(--card));
+  border-radius:22px;
+  padding:22px;
+  margin:18px auto;
+  box-shadow:0 20px 70px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06)
+}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn{
+  appearance:none;border:0;border-radius:30px;
+  padding:14px 26px;font-size:16px;color:#fff;
+  background:linear-gradient(45deg,#ff5fa2,var(--pink));
+  box-shadow:0 10px 30px rgba(255,90,170,.35)
+}
+.btn.secondary{background:#222863}
+.btn:active{transform:translateY(1px) scale(.98)}
+.small{opacity:.8;font-size:14px}
+.center{text-align:center}
+
+.fade{animation:fade .9s}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1}}
+
+.lock{font-size:74px;margin:6px}
+.grid{display:grid;grid-template-columns:repeat(3,92px);gap:12px;justify-content:center;margin:16px 0}
+.tile{
+  height:92px;border-radius:18px;background:#232a66;
+  display:flex;align-items:center;justify-content:center;font-size:36px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06)
+}
+.tile.on{background:#ff7abf}
+
+.mem{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.mem div{background:#1b2252;border-radius:16px;padding:14px;font-size:14px}
+
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+.type{
+  white-space:pre-wrap;
+  border-right:2px solid #fff;
+  animation:blink 1s infinite
+}
+@keyframes blink{50%{border-color:transparent}}
+
+.music{
+  position:fixed;right:14px;bottom:14px;z-index:2;
+  background:#1b2252;border-radius:999px;padding:10px 14px
+}
+</style>
+</head>
+
+<body>
+<canvas id="fx"></canvas>
+
+<div class="music">
+  <button class="btn secondary" onclick="toggleMusic()">♫</button>
+</div>
+
+<div class="wrap">
+
+<!-- S1 -->
+<section class="screen active fade" id="s1">
+  <h1>Hi Vanshika ❤️</h1>
+  <div class="card">
+    <p>
+      Ye sirf ek game nahi…  
+      ye woh baatein hain jo raat ke baad bhi reh jaati hain.  
+      Dheere chalo. Feel everything.
+    </p>
+    <p class="small">Best with sound on.</p>
+  </div>
+  <div class="center"><button class="btn" onclick="go(2)">Start 💖</button></div>
+</section>
+
+<!-- S2 Unlock -->
+<section class="screen fade" id="s2">
+  <h1>Level 1 — Unlock My Heart</h1>
+  <div class="card center">
+    <p>Sab kuch kabhi-kabhi locked lagta hai… par sahi touch se khul bhi jaata hai.</p>
+    <div class="lock" id="lock">🔒</div>
+    <div class="grid">
+      <div class="tile" onclick="tap(this)">❤️</div>
+      <div class="tile" onclick="tap(this)">⭐</div>
+      <div class="tile" onclick="tap(this)">❤️</div>
+      <div class="tile" onclick="tap(this)">⭐</div>
+      <div class="tile" onclick="tap(this)">❤️</div>
+      <div class="tile" onclick="tap(this)">⭐</div>
+    </div>
+    <button class="btn" onclick="unlock()">Unlock</button>
+  </div>
+</section>
+
+<!-- S3 Memories -->
+<section class="screen fade" id="s3">
+  <h1>Level 2 — Little Memories</h1>
+  <div class="card">
+    <p>Chhoti cheezein hi toh humein jod ke rakhti hain…</p>
+    <div class="mem">
+      <div>Late replies, par real care.</div>
+      <div>Distance, par loyalty.</div>
+      <div>Stress ke beech tumhari awaaz.</div>
+      <div>Future ke sapne, ek saath.</div>
+    </div>
+    <div class="center"><button class="btn" onclick="go(4)">Next ➜</button></div>
+  </div>
+</section>
+
+<!-- S4 Choice -->
+<section class="screen fade" id="s4">
+  <h1>Level 3 — Choice</h1>
+  <div class="card center">
+    <p>Agar 2026 me ek cheez choose karni ho…</p>
+    <div class="choice">
+      <button class="btn" onclick="go(5)">Career ✨</button>
+      <button class="btn" onclick="go(5)">Us ❤️</button>
+    </div>
+  </div>
+</section>
+
+<!-- S5 Truth -->
+<section class="screen fade" id="s5">
+  <h1>Truth</h1>
+  <div class="card center">
+    <p>
+      Tum jo bhi choose karo Vanshika…  
+      main tumhare saath hoon.  
+      Bina pressure. Bina shartein.
+    </p>
+    <button class="btn" onclick="go(6)">Final 💌</button>
+  </div>
+</section>
+
+<!-- S6 Final -->
+<section class="screen fade" id="s6">
+  <h1>Happy New Year 2026 🎆</h1>
+  <div class="card">
+    <p class="type" id="final"></p>
+  </div>
+</section>
+
+</div>
+
+<script>
+// ---------- navigation ----------
+function go(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+}
+
+// ---------- puzzle ----------
+function tap(el){ el.classList.toggle('on'); }
+function unlock(){
+  document.getElementById('lock').textContent='🔓';
+  burst();
+  setTimeout(()=>go(3),700);
+}
+
+// ---------- typing ending ----------
+const text = `Vanshika ❤️
+
+Main perfect nahi hoon,
+par meri feelings real hain.
+
+Kabhi tum thak jao,
+toh meri taraf dekh lena —
+main wahi milunga.
+
+Is saal nahi,
+toh agle saal…
+par ek din ye distance
+sirf yaad ban jayega.
+
+I choose you.
+Aaj bhi.
+Kal bhi.
+Hamesha.
+
+— Rachit ❤️`;
+let i=0;
+setTimeout(()=>{
+  const el=document.getElementById('final');
+  const t=setInterval(()=>{
+    el.textContent+=text.charAt(i++);
+    if(i>=text.length)clearInterval(t);
+  },55);
+},500);
+
+// ---------- music (soft pad via WebAudio) ----------
+let ctx, osc, gain, playing=false;
+function toggleMusic(){
+  if(!playing){
+    ctx=new (window.AudioContext||window.webkitAudioContext)();
+    osc=ctx.createOscillator(); gain=ctx.createGain();
+    osc.type='sine'; osc.frequency.value=220;
+    gain.gain.value=.02;
+    osc.connect(gain).connect(ctx.destination);
+    osc.start(); playing=true;
+  }else{
+    osc.stop(); ctx.close(); playing=false;
+  }
+}
+
+// ---------- particles / fireworks ----------
+const c=document.getElementById('fx'),x=c.getContext('2d');
+let W,H,ps=[];
+function resize(){W=c.width=innerWidth;H=c.height=innerHeight}
+addEventListener('resize',resize); resize();
+
+function spawn(n=40){
+  for(let i=0;i<n;i++){
+    ps.push({x:Math.random()*W,y:Math.random()*H,
+      vx:(Math.random()-.5)*2,vy:(Math.random()-.5)*2,
+      a:1,r:Math.random()*2+1})
+  }
+}
+function burst(){
+  for(let i=0;i<120;i++){
+    ps.push({x:W/2,y:H/2,
+      vx:(Math.random()-.5)*6,vy:(Math.random()-.5)*6,
+      a:1,r:Math.random()*2+1})
+  }
+}
+spawn(120);
+(function loop(){
+  x.clearRect(0,0,W,H);
+  ps.forEach(p=>{
+    p.x+=p.vx; p.y+=p.vy; p.a-=.006;
+    x.fillStyle=`rgba(255,140,200,${p.a})`;
+    x.beginPath(); x.arc(p.x,p.y,p.r,0,Math.PI*2); x.fill();
+  });
+  ps=ps.filter(p=>p.a>0);
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
